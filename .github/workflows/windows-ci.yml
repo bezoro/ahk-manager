@@ -414,7 +414,7 @@ jobs:
             ${{ runner.temp }}/ahk-manager-ci/portable-signing-fixture-tests.summary.json
             ${{ runner.temp }}/ahk-manager-ci/portable-package-validation/*.json
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7
 
       - name: Upload interface screenshots and assertions
         if: always()
@@ -427,7 +427,7 @@ jobs:
             ${{ runner.temp }}/ahk-manager-ci/presentation/*.log
             ${{ runner.temp }}/ahk-manager-ci/presentation/*.txt
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7
 
       - name: Upload the portable release family
         if: ${{ !cancelled() && steps.portable-verify.outcome == 'success' }}
@@ -540,7 +540,7 @@ jobs:
             ${{ runner.temp }}/portable-updater-evidence/**/*.txt
             ${{ runner.temp }}/portable-updater-evidence/**/*.png
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7
 
   publish-release:
     name: Publish approved main release
